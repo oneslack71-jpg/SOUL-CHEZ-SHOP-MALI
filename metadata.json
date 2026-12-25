@@ -1,0 +1,6 @@
+{
+  "name": "SOUL CHEZ SHOP",
+  "description": "Boutique en ligne premium au Mali et en Afrique francophone : mode et accessoires, énergie solaire lithium et électroménager moderne. Prix en FCFA (XOF), livraison rapide et commande WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

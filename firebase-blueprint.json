@@ -1,0 +1,364 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Catégorie de produits affichée dans la boutique SOUL CHEZ SHOP.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["slug", "name", "description", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Article vendu sur SOUL CHEZ SHOP avec prix en FCFA et gestion de stock.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "priceXof": {
+          "type": "number"
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "categorySlug": {
+          "type": "string",
+          "enum": ["mode", "solaire", "electromenager"]
+        },
+        "subcategory": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "stock": {
+          "type": "number"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "specs": {
+          "type": "array"
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "description",
+        "priceXof",
+        "categoryId",
+        "categorySlug",
+        "subcategory",
+        "stock",
+        "available",
+        "featured",
+        "imageUrl",
+        "specs",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Commande client contenant des données personnelles isolées pour les administrateurs uniquement.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^SCS-[A-Z0-9]{6,12}$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "fulfillment": {
+          "type": "string",
+          "enum": ["delivery", "pickup"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cod", "orange_money", "moov_money"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unverified", "pending_manual_check", "verified"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "preparing", "shipped", "delivered", "cancelled"]
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotalXof": {
+          "type": "number"
+        },
+        "deliveryFeeXof": {
+          "type": "number"
+        },
+        "totalXof": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "phone",
+        "whatsapp",
+        "address",
+        "city",
+        "fulfillment",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "items",
+        "subtotalXof",
+        "deliveryFeeXof",
+        "totalXof",
+        "notes",
+        "adminNote",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Paramètres publics configurables de la boutique (aucune clé secrète).",
+      "type": "object",
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9+]+$"
+        },
+        "phoneDisplay": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "bamakoDeliveryFeeXof": {
+          "type": "number"
+        },
+        "regionsDeliveryFeeXof": {
+          "type": "number"
+        },
+        "freeDeliveryThresholdXof": {
+          "type": "number"
+        },
+        "orangeMoneyEnabled": {
+          "type": "boolean"
+        },
+        "orangeMoneyInfo": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "moovMoneyEnabled": {
+          "type": "boolean"
+        },
+        "moovMoneyInfo": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tiktokUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "brandName",
+        "whatsappNumber",
+        "phoneDisplay",
+        "email",
+        "address",
+        "city",
+        "bamakoDeliveryFeeXof",
+        "regionsDeliveryFeeXof",
+        "freeDeliveryThresholdXof",
+        "orangeMoneyEnabled",
+        "orangeMoneyInfo",
+        "moovMoneyEnabled",
+        "moovMoneyInfo",
+        "instagramUrl",
+        "facebookUrl",
+        "tiktokUrl",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Liste des administrateurs autorisés de la boutique.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Catalogue des catégories publiques."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalogue public des produits en FCFA."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Commandes clients (création ouverte avec validation stricte, lecture/gestion réservée aux administrateurs)."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Configuration publique de la boutique (document 'store')."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Contrôle d'accès administrateur (RBAC)."
+    }
+  }
+}
